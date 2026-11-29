@@ -3648,6 +3648,7 @@ export const CHANNELS = [
             "fsSnapshot",
             "id",
             "logLevel",
+            "packageJSON",
             "region",
             "sdkIntegrity",
             "template"
