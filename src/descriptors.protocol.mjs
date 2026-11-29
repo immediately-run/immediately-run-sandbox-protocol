@@ -1230,6 +1230,11 @@ export const CHANNELS = [
                       "name": "path",
                       "optional": false,
                       "type": "string"
+                    },
+                    {
+                      "name": "recompile",
+                      "optional": true,
+                      "type": "true | undefined"
                     }
                   ]
                 },
@@ -4624,9 +4629,7 @@ export const CHANNELS = [
             }
           ],
           "reads": [
-            "modeId",
-            "theme",
-            "themeKey"
+            "theme"
           ]
         },
         "sites": [

@@ -774,7 +774,9 @@ describe('theme carries modeSelection beside modeId', () => {
       optional: true,
       union: [{ type: 'string' }, { type: 'undefined' }],
     });
-    expect(ch.payload.reads).toEqual(['modeId', 'theme', 'themeKey']);
+    // The frame's ThemeService exposes polarity only; the SDK independently reads
+    // the full selection. Declared wire fields are not the receiver's read set.
+    expect(ch.payload.reads).toEqual(['theme']);
   });
 });
 
