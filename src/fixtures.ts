@@ -58,16 +58,18 @@ export const WIRE_FIXTURES: Readonly<Record<string, Readonly<Record<string, unkn
     'fs-change': Object.freeze({
       epoch: 7,
       paths: Object.freeze(['/app/src/App.tsx', '/app/content/home.mdx']),
-      // R3-409: the mount-anchored leg — a space mount's server-side batch. The
+      // The mount-anchored leg — a corpus edit or a space server-side batch. The
       // two legs are disjoint in traffic (a batch carries one or the other), but
       // ONE fixture carries BOTH so the cross-side proof exercises every key
-      // either side declares (the same reason `epoch` rides this fixture).
+      // either side declares (the same reason `epoch` rides this fixture). The
+      // opt-in models a session-local corpus edit, never a remote space write.
       mount: Object.freeze({
         path: '/mnt/3f2b9c',
         changes: Object.freeze([
           Object.freeze({ path: '/board.mdx', kind: 'change' }),
           Object.freeze({ path: '/notes/new.md', kind: 'add' }),
         ]),
+        recompile: true,
       }),
     }),
 

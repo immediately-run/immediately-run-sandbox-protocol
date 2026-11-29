@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import * as sandbox from '../src/sandbox';
 import * as sdk from '../src/sdk';
 import { PROTOCOL_FORMAT_VERSION, type ProtocolSnapshot } from '../src/index';
+import { WIRE_FIXTURES } from '../src/fixtures';
 
 const snapshot = (side: 'sandbox' | 'sdk'): ProtocolSnapshot =>
   JSON.parse(readFileSync(join(__dirname, `../snapshots/${side}.json`), 'utf8'));
@@ -14,6 +15,29 @@ const namesOf = (mod: Record<string, unknown>): string[] =>
     .filter(([k, v]) => typeof v === 'string' && k === k.toUpperCase())
     .map(([, v]) => v as string)
     .sort();
+
+describe('corpus mount compilation opt-in', () => {
+  it('pins recompile as an optional true-only field in the generated sandbox contract', () => {
+    const mount = snapshot('sandbox').channels['fs-change'].payload!.fields!
+      .find((field) => field.name === 'mount')!;
+    const fields = mount.union!.find((member) => member.fields)!.fields!;
+    expect(fields.find((field) => field.name === 'recompile')).toEqual({
+      name: 'recompile', optional: true, type: 'true | undefined',
+    });
+    expect(WIRE_FIXTURES['fs-change'].mount).toMatchObject({ recompile: true });
+  });
+
+  it('the generated payload accepts both watch-only mounts and an explicit opt-in', () => {
+    const watchOnly: sandbox.FsChangePayload = {
+      epoch: 1, paths: [], mount: { path: '/mnt/corpus', changes: [] },
+    };
+    const refresh: sandbox.FsChangePayload = {
+      ...watchOnly, mount: { ...watchOnly.mount!, recompile: true },
+    };
+    expect(watchOnly.mount).not.toHaveProperty('recompile');
+    expect(refresh.mount!.recompile).toBe(true);
+  });
+});
 
 describe('each side gets its own vocabulary, not the union', () => {
   it('the module and the snapshot name exactly the same set', () => {
