@@ -1831,6 +1831,21 @@ export const CHANNELS = [
                   ]
                 },
                 {
+                  "name": "refreshFirst",
+                  "optional": true,
+                  "union": [
+                    {
+                      "type": "false"
+                    },
+                    {
+                      "type": "true"
+                    },
+                    {
+                      "type": "undefined"
+                    }
+                  ]
+                },
+                {
                   "name": "resume",
                   "optional": true,
                   "union": [
@@ -4949,6 +4964,7 @@ export const CHANNELS = [
             "manifestTruncated",
             "openPR",
             "prs",
+            "saveUnavailable",
             "target"
           ]
         },
@@ -5230,6 +5246,21 @@ export const CHANNELS = [
               }
             },
             {
+              "name": "saveUnavailable",
+              "optional": true,
+              "union": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "undefined"
+                }
+              ]
+            },
+            {
               "name": "target",
               "optional": true,
               "union": [
@@ -5249,6 +5280,11 @@ export const CHANNELS = [
                       "name": "namespace",
                       "optional": false,
                       "type": "string"
+                    },
+                    {
+                      "name": "provider",
+                      "optional": true,
+                      "type": "\"github\" | \"git\" | undefined"
                     },
                     {
                       "name": "ref",
