@@ -709,7 +709,9 @@
           }
         ],
         "reads": [
-          "theme"
+          "modeId",
+          "theme",
+          "themeKey"
         ]
       },
       "sites": [
