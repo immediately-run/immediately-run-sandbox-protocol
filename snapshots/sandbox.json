@@ -409,6 +409,7 @@
           "fsSnapshot",
           "id",
           "logLevel",
+          "packageJSON",
           "region",
           "sdkIntegrity",
           "template"
@@ -708,7 +709,9 @@
           }
         ],
         "reads": [
-          "theme"
+          "modeId",
+          "theme",
+          "themeKey"
         ]
       },
       "sites": [

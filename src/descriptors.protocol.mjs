@@ -3668,6 +3668,7 @@ export const CHANNELS = [
             "fsSnapshot",
             "id",
             "logLevel",
+            "packageJSON",
             "region",
             "sdkIntegrity",
             "template"
@@ -4644,7 +4645,9 @@ export const CHANNELS = [
             }
           ],
           "reads": [
-            "theme"
+            "modeId",
+            "theme",
+            "themeKey"
           ]
         },
         "sites": [
