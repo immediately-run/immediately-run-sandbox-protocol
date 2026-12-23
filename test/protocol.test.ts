@@ -1383,3 +1383,21 @@ describe("bundle-link — the pinned wire shape (R3-1324)", () => {
     ]);
   });
 });
+
+// IR-145 — the host delivers a drop only to a frame that sent this (FILE_EXPLORER_SPEC
+// FE-DND-6). It is advisory data about the sender, so it is a message with no reply.
+describe("drop-subscription — the pinned wire shape (IR-145)", () => {
+  const channel = (snapshot("sdk").channels as Record<string, unknown>)[
+    "drop-subscription"
+  ];
+
+  it("is a fire-and-forget app->host message carrying one required boolean", () => {
+    expect(channel).toMatchObject({
+      kind: "message",
+      direction: "app->host",
+      payload: {
+        fields: [{ name: "subscribed", optional: false, type: "boolean" }],
+      },
+    });
+  });
+});
