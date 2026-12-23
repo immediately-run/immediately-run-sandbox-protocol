@@ -404,6 +404,22 @@
         "src/dnd.ts"
       ]
     },
+    "drop-subscription": {
+      "kind": "message",
+      "direction": "app->host",
+      "payload": {
+        "fields": [
+          {
+            "name": "subscribed",
+            "optional": false,
+            "type": "boolean"
+          }
+        ]
+      },
+      "sites": [
+        "src/dnd.ts"
+      ]
+    },
     "dropped-item": {
       "kind": "message",
       "direction": "host->app",

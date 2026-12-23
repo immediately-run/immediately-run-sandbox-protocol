@@ -906,6 +906,27 @@ export const CHANNELS = [
       }
     },
     {
+      "name": "drop-subscription",
+      "const": "DROP_SUBSCRIPTION",
+      "type": "DropSubscription",
+      "sdk": {
+        "kind": "message",
+        "direction": "app->host",
+        "payload": {
+          "fields": [
+            {
+              "name": "subscribed",
+              "optional": false,
+              "type": "boolean"
+            }
+          ]
+        },
+        "sites": [
+          "src/dnd.ts"
+        ]
+      }
+    },
+    {
       "name": "dropped-item",
       "const": "DROPPED_ITEM",
       "type": "DroppedItem",
