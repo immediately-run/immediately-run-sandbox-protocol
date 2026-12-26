@@ -491,6 +491,16 @@ export const CHANNELS = [
                       "name": "login",
                       "optional": false,
                       "type": "string"
+                    },
+                    {
+                      "name": "name",
+                      "optional": true,
+                      "type": "string | undefined"
+                    },
+                    {
+                      "name": "provider",
+                      "optional": true,
+                      "type": "string | undefined"
                     }
                   ],
                   "type": "SandboxUser"
