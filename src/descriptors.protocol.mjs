@@ -222,6 +222,7 @@ export const DYNAMIC_FAMILIES = {
         "analytics",
         "contribute",
         "dnd",
+        "doclink",
         "editor",
         "feed",
         "ipc",
@@ -2166,6 +2167,99 @@ export const CHANNELS = [
       }
     },
     {
+      "name": "protocol-doclink",
+      "const": "PROTOCOL_DOCLINK",
+      "type": "ProtocolDoclink",
+      "sdk": {
+        "kind": "request",
+        "direction": "app->host",
+        "methods": {
+          "copy": {
+            "payload": {
+              "fields": [
+                {
+                  "name": "entry",
+                  "optional": true,
+                  "union": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "undefined"
+                    }
+                  ]
+                },
+                {
+                  "name": "location",
+                  "optional": false,
+                  "union": [
+                    {
+                      "fields": [
+                        {
+                          "name": "kind",
+                          "optional": false,
+                          "type": "\"repo\""
+                        },
+                        {
+                          "name": "path",
+                          "optional": false,
+                          "type": "string"
+                        },
+                        {
+                          "name": "ref",
+                          "optional": true,
+                          "type": "string | undefined"
+                        },
+                        {
+                          "name": "repo",
+                          "optional": false,
+                          "type": "string"
+                        }
+                      ]
+                    },
+                    {
+                      "fields": [
+                        {
+                          "name": "kind",
+                          "optional": false,
+                          "type": "\"space\""
+                        },
+                        {
+                          "name": "path",
+                          "optional": false,
+                          "type": "string"
+                        },
+                        {
+                          "name": "spaceId",
+                          "optional": false,
+                          "type": "string"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "locus",
+                  "optional": true,
+                  "union": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "undefined"
+                    }
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        "sites": [
+          "src/doclink.ts"
+        ]
+      }
+    },
+    {
       "name": "protocol-editor",
       "const": "PROTOCOL_EDITOR",
       "type": "ProtocolEditor",
@@ -2945,6 +3039,24 @@ export const CHANNELS = [
                   "name": "confirm",
                   "optional": false,
                   "type": "boolean"
+                },
+                {
+                  "name": "spaceId",
+                  "optional": false,
+                  "type": "string"
+                }
+              ]
+            }
+          },
+          "describeEntries": {
+            "payload": {
+              "fields": [
+                {
+                  "name": "paths",
+                  "optional": false,
+                  "array": {
+                    "type": "string"
+                  }
                 },
                 {
                   "name": "spaceId",
@@ -4399,6 +4511,11 @@ export const CHANNELS = [
           "union": [
             {
               "fields": [
+                {
+                  "name": "previousVisitAt",
+                  "optional": false,
+                  "type": "number | null"
+                },
                 {
                   "name": "route",
                   "optional": false,
